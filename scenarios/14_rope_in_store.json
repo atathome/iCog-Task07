@@ -1,0 +1,14 @@
+{
+  "name": "14_rope_in_store",
+  "expected_solvable": true,
+  "state": {
+    "location": "camp",
+    "wood": 2,
+    "rope": 0,
+    "store_wood": 0,
+    "store_rope": 2,
+    "bridge_usable": false,
+    "raft_location": null,
+    "supplies_collected": false
+  }
+}

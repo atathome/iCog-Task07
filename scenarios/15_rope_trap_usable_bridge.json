@@ -1,0 +1,14 @@
+{
+  "name": "15_rope_trap_usable_bridge",
+  "expected_solvable": true,
+  "state": {
+    "location": "camp",
+    "wood": 1,
+    "rope": 1,
+    "store_wood": 0,
+    "store_rope": 0,
+    "bridge_usable": true,
+    "raft_location": null,
+    "supplies_collected": false
+  }
+}

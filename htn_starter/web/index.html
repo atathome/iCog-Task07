@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Island Supplies — HTN Planner</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Island Supplies <span>HTN planner</span></h1>
+      <p>Load a scenario, edit the world, and let the Python planner find and execute a plan.</p>
+    </div>
+    <div class="legend">
+      <span><i class="dot bridge"></i>Click the bridge to repair / break it</span>
+      <span><i class="dot supplies"></i>Click supplies to toggle collection</span>
+      <span><i class="dot raft"></i>Click a raft to cycle its position</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="workspace">
+      <div class="canvas-wrap">
+        <canvas id="map" width="960" height="540" aria-label="Island map with camp, riverbank, bridge, island, raft, and supplies"></canvas>
+        <div class="playback">
+          <button id="resetBtn" type="button">⏮ Reset</button>
+          <button id="prevBtn" type="button">◀ Prev</button>
+          <button id="nextBtn" type="button">Next ▶</button>
+          <button id="playBtn" class="primary" type="button">▶ Play plan</button>
+          <span id="stepLabel">Step 0 / 0</span>
+          <span id="actionLabel"></span>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <label class="field">Scenario
+          <select id="scenarioSelect"></select>
+        </label>
+
+        <label class="field">Mission
+          <select id="missionSelect"></select>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="greedyToggle">
+          Greedy planner (never backtracks)
+        </label>
+
+        <h2>Editable state</h2>
+        <p class="small">Every edit is POSTed to Python. Planning, action effects, validation, and the trace all happen server-side.</p>
+
+        <div class="grid">
+          <label>Location
+            <select id="locationInput">
+              <option value="camp">camp</option>
+              <option value="riverbank">riverbank</option>
+              <option value="island">island</option>
+            </select>
+          </label>
+          <label>Raft
+            <select id="raftInput">
+              <option value="">none</option>
+              <option value="riverbank">riverbank</option>
+              <option value="island">island</option>
+            </select>
+          </label>
+          <label>Wood
+            <input id="woodInput" type="number" min="0" step="1" value="0">
+          </label>
+          <label>Rope
+            <input id="ropeInput" type="number" min="0" step="1" value="0">
+          </label>
+          <label>Store wood
+            <input id="storeWoodInput" type="number" min="0" step="1" value="0">
+          </label>
+          <label>Store rope
+            <input id="storeRopeInput" type="number" min="0" step="1" value="0">
+          </label>
+        </div>
+
+        <label class="check"><input type="checkbox" id="bridgeInput"> Bridge usable / repaired</label>
+        <label class="check"><input type="checkbox" id="suppliesInput"> Supplies collected</label>
+
+        <button id="replanBtn" class="primary wide" type="button">Re-plan with Python</button>
+
+        <h2>Result</h2>
+        <div id="status" class="status pending">Loading scenarios…</div>
+        <ol id="planList" class="plan"></ol>
+
+        <h2>Python decision trace</h2>
+        <pre id="trace" class="trace">(waiting for the Python server)</pre>
+      </aside>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

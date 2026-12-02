@@ -1,0 +1,14 @@
+{
+  "name": "13_plentiful_supplies",
+  "expected_solvable": true,
+  "state": {
+    "location": "camp",
+    "wood": 5,
+    "rope": 5,
+    "store_wood": 0,
+    "store_rope": 0,
+    "bridge_usable": true,
+    "raft_location": null,
+    "supplies_collected": false
+  }
+}
