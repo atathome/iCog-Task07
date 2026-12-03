@@ -55,6 +55,13 @@ def prepare_gather_store(state: State) -> list[str] | None:
     return None
 
 
+def prepare_fetch_store_from_riverbank(state: State) -> list[str] | None:
+    if (state.location == "riverbank"
+            and state.store_wood + state.store_rope > 0):
+        return ["move_to_camp", "gather_materials", "move_to_riverbank"]
+    return None
+
+
 def prepare_nothing(state: State) -> list[str] | None:
     return []
 
@@ -171,6 +178,7 @@ METHODS: dict[str, list[Method]] = {
     ],
     "prepare_resources": [
         prepare_gather_store,
+        prepare_fetch_store_from_riverbank,
         prepare_nothing,
     ],
     "reach_island": [
